@@ -36,6 +36,7 @@ import {
   LucideClipboardList,
   LucideCircleArrowUp,
   LucideCircleArrowDown,
+  LucideTally5,
 } from '@lucide/angular';
 
 const ICON_MAP: Record<string, any> = {
@@ -73,6 +74,7 @@ const ICON_MAP: Record<string, any> = {
   'clipboard-list': LucideClipboardList,
   'circle-arrow-up': LucideCircleArrowUp,
   'circle-arrow-down': LucideCircleArrowDown,
+  'tally-5': LucideTally5,
 };
 
 @Component({

@@ -81,6 +81,9 @@ export class SettingsPageComponent {
   conditionReset = new FormControl<number>(this.behaviourSettingsService.conditionReset(), {
     nonNullable: true,
   });
+  tallyCounterReset = new FormControl<number>(this.behaviourSettingsService.tallyCounterReset(), {
+    nonNullable: true,
+  });
 
   /** Settings */
   keepAwake = new FormControl<boolean>({ value: false, disabled: true });
@@ -508,6 +511,8 @@ export class SettingsPageComponent {
         return this.onStartup;
       case 'conditionReset':
         return this.conditionReset;
+      case 'tallyCounterReset':
+        return this.tallyCounterReset;
       default:
         throw new Error(`Unknown config key: ${configKey}`);
     }
@@ -520,7 +525,8 @@ export class SettingsPageComponent {
       this.winnerSelect.value !== this.behaviourSettingsService.winnerSelect() ||
       this.onStartup.value !== this.behaviourSettingsService.onStartup() ||
       this.matchStop.value !== this.behaviourSettingsService.matchStop() ||
-      this.conditionReset.value !== this.behaviourSettingsService.conditionReset()
+      this.conditionReset.value !== this.behaviourSettingsService.conditionReset() ||
+      this.tallyCounterReset.value !== this.behaviourSettingsService.tallyCounterReset()
     );
   }
 
@@ -531,7 +537,8 @@ export class SettingsPageComponent {
       this.winnerSelect.valid &&
       this.onStartup.valid &&
       this.matchStop.valid &&
-      this.conditionReset.valid
+      this.conditionReset.valid &&
+      this.tallyCounterReset.valid
     );
   }
 
@@ -544,6 +551,7 @@ export class SettingsPageComponent {
     this.behaviourSettingsService.matchStop.set(this.matchStop.value);
     this.behaviourSettingsService.onStartup.set(this.onStartup.value);
     this.behaviourSettingsService.conditionReset.set(this.conditionReset.value);
+    this.behaviourSettingsService.tallyCounterReset.set(this.tallyCounterReset.value);
   }
 
   info(helper: string) {

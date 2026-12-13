@@ -5,6 +5,7 @@ import { SettingsService } from '../../services/settings/settings.service';
 import { IconComponent } from '../../components/common/icon/icon.component';
 import { ModalService } from '../../services/modal/modal.service';
 import { PlayerRandomizerPageComponent } from '../player-randomizer-page/player-randomizer-page.component';
+import { TallyCounterPageComponent } from '../tally-counter-page/tally-counter-page.component';
 
 @Component({
   selector: 'app-tools-page',
@@ -24,6 +25,13 @@ export class ToolsPageComponent {
 
   openPlayerPicker() {
     this.modalService.open(PlayerRandomizerPageComponent, {
+      size: 'full',
+      hideClose: true,
+    });
+  }
+
+  openTallyCounter() {
+    this.modalService.open(TallyCounterPageComponent, {
       size: 'full',
       hideClose: true,
     });

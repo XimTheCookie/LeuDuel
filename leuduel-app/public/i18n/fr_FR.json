@@ -156,6 +156,15 @@
         "match": "Match"
       },
       "info": "<ul><li><b>Jamais</b> : les conditions du duel ne sont jamais réinitialisées automatiquement.</li><li><b>Partie</b> : les conditions du duel sont réinitialisées chaque fois que les LP sont réinitialisés.</li><li><b>Match</b> : les conditions du duel sont réinitialisées au début ou à la fin d'un match.</li></ul>"
+    },
+    "tally-counter-reset": {
+      "title": "Réinitialisation du compteur de comptage",
+      "label": {
+        "never": "Jamais",
+        "game": "Partie",
+        "match": "Match"
+      },
+      "info": "<ul><li><b>Jamais</b> : le compteur de comptage n'est jamais réinitialisé automatiquement.</li><li><b>Partie</b> : le compteur de comptage est réinitialisé chaque fois que les LP sont réinitialisés.</li><li><b>Match</b> : le compteur de comptage est réinitialisé au début ou à la fin d'un match.</li></ul>"
     }
   },
   "profiles-page": {

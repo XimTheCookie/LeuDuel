@@ -64,6 +64,15 @@ export const BEHAVIOURS_CONFIG: Record<string, BehaviourOption> = {
       { label: 'behaviour-settings.condition-reset.label.match', value: 2 },
     ],
   },
+  tallyCounterReset: {
+    helper: 'behaviour-settings.tally-counter-reset.info',
+    label: 'behaviour-settings.tally-counter-reset.title',
+    values: [
+      { label: 'behaviour-settings.tally-counter-reset.label.never', value: 0 },
+      { label: 'behaviour-settings.tally-counter-reset.label.game', value: 1 },
+      { label: 'behaviour-settings.tally-counter-reset.label.match', value: 2 },
+    ],
+  },
 };
 
 const DEFAULT_VALUES: BehaviourSettingsSnapshot = {
@@ -73,6 +82,7 @@ const DEFAULT_VALUES: BehaviourSettingsSnapshot = {
   matchStop: 3,
   onStartup: 0,
   conditionReset: 1,
+  tallyCounterReset: 1,
 };
 
 const SETTINGS_KEY = 'behaviour-settings';
@@ -84,6 +94,7 @@ interface BehaviourSettingsSnapshot {
   matchStop: number;
   onStartup: number;
   conditionReset: number;
+  tallyCounterReset: number;
 }
 
 /**
@@ -103,6 +114,7 @@ export class BehaviourSettingsService {
   matchStop = signal<number>(DEFAULT_VALUES.matchStop);
   onStartup = signal<number>(DEFAULT_VALUES.onStartup);
   conditionReset = signal<number>(DEFAULT_VALUES.conditionReset);
+  tallyCounterReset = signal<number>(DEFAULT_VALUES.tallyCounterReset);
 
   settingsInitialized = new Subject<void>();
 
@@ -120,6 +132,7 @@ export class BehaviourSettingsService {
     this.matchStop.set(saved.matchStop);
     this.onStartup.set(saved.onStartup);
     this.conditionReset.set(saved.conditionReset);
+    this.tallyCounterReset.set(saved.tallyCounterReset);
 
     this.settingsInitialized.next();
   }
@@ -132,6 +145,7 @@ export class BehaviourSettingsService {
       matchStop: this.matchStop(),
       onStartup: this.onStartup(),
       conditionReset: this.conditionReset(),
+      tallyCounterReset: this.tallyCounterReset(),
     };
     this.persistance.save(SETTINGS_KEY, snapshot);
   }

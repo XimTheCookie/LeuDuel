@@ -156,6 +156,15 @@
         "match": "Match"
       },
       "info": "<ul><li><b>Never</b>: duel conditions are never reset automatically.</li><li><b>Game</b>: duel conditions reset whenever LP are reset.</li><li><b>Match</b>: duel conditions reset at the start or end of a match.</li></ul>"
+    },
+    "tally-counter-reset": {
+      "title": "Tally counter reset",
+      "label": {
+        "never": "Never",
+        "game": "Game",
+        "match": "Match"
+      },
+      "info": "<ul><li><b>Never</b>: tally counter is never reset automatically.</li><li><b>Game</b>: tally counter resets whenever LP are reset.</li><li><b>Match</b>: tally counter resets at the start or end of a match.</li></ul>"
     }
   },
   "profiles-page": {

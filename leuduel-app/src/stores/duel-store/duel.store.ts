@@ -20,6 +20,7 @@ import { PlayerStore } from '../player-store/player.store';
 import { PlayerProfile } from '../../models/player-profile.modal';
 import { DuelConditionService } from '../../services/duel-condition/duel-condition.service';
 import { CardCondition } from '../../models/card-condition.model';
+import { TallyCounterStore } from '../tally-counter-store/tally-counter.store';
 
 const initialState: DuelState = {
   player1: { name: 'Player 1', lifePoints: 8000, lifeChanges: [], wins: 0 },
@@ -53,6 +54,7 @@ export const DuelStore = signalStore(
       duelConditionsService = inject(DuelConditionService),
       toolsStore = inject(ToolsStore),
       playerStore = inject(PlayerStore),
+      tallyCounterStore = inject(TallyCounterStore),
     ) => {
       const getRemainingTime = () => {
         const timer = store.timer();
@@ -90,6 +92,7 @@ export const DuelStore = signalStore(
             updatedAt: Date.now(),
           });
           if (behaviourService.counterReset() > 0) toolsStore.resetCounters();
+          if (behaviourService.tallyCounterReset() > 0) tallyCounterStore.reset();
         },
         startDuel(opponentId?: number): void {
           let player1: PlayerProfile | undefined;
@@ -133,6 +136,7 @@ export const DuelStore = signalStore(
           });
 
           if (behaviourService.counterReset() > 0) toolsStore.resetCounters();
+          if (behaviourService.tallyCounterReset() > 0) tallyCounterStore.reset();
         },
         pauseDuel(): void {
           const timer = store.timer();
@@ -211,6 +215,10 @@ export const DuelStore = signalStore(
           if (lifeAction.lifeReset) {
             if (behaviourService.counterReset() === 1) {
               toolsStore.resetCounters();
+            }
+
+            if (behaviourService.tallyCounterReset() === 1) {
+              tallyCounterStore.reset();
             }
 
             if (behaviourService.conditionReset() === 1) {

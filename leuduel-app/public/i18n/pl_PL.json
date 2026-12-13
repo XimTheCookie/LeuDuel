@@ -156,6 +156,15 @@
         "match": "Mecz"
       },
       "info": "<ul><li><b>Nigdy</b>: warunki pojedynku nigdy nie resetują się automatycznie.</li><li><b>Gra</b>: warunki pojedynku resetują się za każdym razem, gdy resetowane są PK.</li><li><b>Mecz</b>: warunki pojedynku resetują się na początku lub na końcu meczu.</li></ul>"
+    },
+    "tally-counter-reset": {
+      "title": "Reset licznika zliczeń",
+      "label": {
+        "never": "Nigdy",
+        "game": "Gra",
+        "match": "Mecz"
+      },
+      "info": "<ul><li><b>Nigdy</b>: licznik zliczeń nigdy nie resetuje się automatycznie.</li><li><b>Gra</b>: licznik zliczeń resetuje się za każdym razem, gdy resetowane są PK.</li><li><b>Mecz</b>: licznik zliczeń resetuje się na początku lub na końcu meczu.</li></ul>"
     }
   },
   "profiles-page": {

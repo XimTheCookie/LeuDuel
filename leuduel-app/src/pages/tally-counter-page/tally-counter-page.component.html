@@ -1,0 +1,40 @@
+<div
+  class="tally-counter-page"
+  [class.tally-counter-page--landscape]="settingsService.landscapeMode()"
+>
+  <div class="tally-counter-page__zone">
+    <h1 [class.bump]="bump()">{{ value() }}</h1>
+  </div>
+
+  <div class="tally-counter-page__divider">
+    <div class="tally-counter-page__tls">
+      <div></div>
+      <div></div>
+      <div></div>
+      <button class="tally-counter-page__close" (click)="close()">✕</button>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </div>
+
+  <div class="tally-counter-page__zone tally-counter-page__zone--controls">
+    <div class="tally-counter-page__zone--main-controls">
+      <app-button size="xl" tone="positive" icon="plus" (clicked)="increment()" />
+      <app-button
+        size="xl"
+        tone="neutral"
+        icon="minus"
+        (clicked)="decrement()"
+        [isDisabled]="value() === 0"
+      />
+    </div>
+    <app-button
+      size="xs"
+      tone="negative"
+      icon="reset"
+      (clicked)="reset()"
+      [isDisabled]="value() === 0"
+    />
+  </div>
+</div>
